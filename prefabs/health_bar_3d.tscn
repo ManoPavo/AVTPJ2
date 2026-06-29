@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://health_bar_3d"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_1"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_bg"]
+size = Vector3(1, 0.1, 0.1)
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_2"]
+albedo_color = Color(0, 1, 0, 1)
+
+[sub_resource type="BoxMesh" id="BoxMesh_fill"]
+size = Vector3(1, 0.1, 0.1)
+
+[node name="HealthBar3D" type="Node3D"]
+
+[node name="Background" type="MeshInstance3D" parent="."]
+mesh = SubResource("BoxMesh_bg")
+surface_material_override/0 = SubResource("StandardMaterial3D_1")
+
+[node name="Fill" type="MeshInstance3D" parent="."]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.01)
+mesh = SubResource("BoxMesh_fill")
+surface_material_override/0 = SubResource("StandardMaterial3D_2")

@@ -1,0 +1,89 @@
+[gd_scene format=3 uid="uid://c4kej71pccdde"]
+
+[ext_resource type="Script" uid="uid://cvbo6y2ydrrxu" path="res://scripts/fighter.gd" id="1_fighter"]
+[ext_resource type="PackedScene" path="res://prefabs/health_bar_3d.tscn" id="2_health_bar"]
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_1"]
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_1"]
+
+[sub_resource type="Animation" id="Animation_5vhmr"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector3(0.11253363, 1.0544579, 0)]
+}
+
+[sub_resource type="Animation" id="Animation_idle"]
+resource_name = "idle"
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:scale")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.5, 1),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(1, 1, 1), Vector3(1.05, 0.95, 1.05), Vector3(1, 1, 1)]
+}
+
+[sub_resource type="Animation" id="Animation_punch"]
+resource_name = "punch"
+length = 0.3
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("MeshInstance3D:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0.033333335, 0.16666667, 0.3),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector3(0.11253363, 1.0544579, 0), Vector3(0.6379666, 1.0544579, 0), Vector3(-0.0056669116, 1.0544579, 0)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_fighter"]
+_data = {
+&"RESET": SubResource("Animation_5vhmr"),
+&"idle": SubResource("Animation_idle"),
+&"punch": SubResource("Animation_punch")
+}
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_2dd1r"]
+size = Vector3(1, 2.5181732, 1)
+
+[node name="Fighter" type="CharacterBody3D" unique_id=725078496]
+script = ExtResource("1_fighter")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=9251165]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1, 0)
+shape = SubResource("CapsuleShape3D_1")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=1899126899]
+transform = Transform3D(1.034805, 0, 0, 0, 0.9651948, 0, 0, 0, 1.034805, 0.11253363, 1.0544579, 0)
+mesh = SubResource("CapsuleMesh_1")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=143544613]
+libraries/ = SubResource("AnimationLibrary_fighter")
+
+[node name="HealthBar3D" parent="." unique_id=1532993702 instance=ExtResource("2_health_bar")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 2.2, 0)
+
+[node name="Area3D" type="Area3D" parent="." unique_id=1820739733]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 1.1990645, 1.2399043, 0)
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="Area3D" unique_id=1416809900]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.2630899, 0.28783965, 0)
+shape = SubResource("BoxShape3D_2dd1r")
